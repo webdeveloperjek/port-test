@@ -1,33 +1,21 @@
-<?php
-declare(strict_types=1);
-
-if (session_status() !== PHP_SESSION_ACTIVE) {
-    session_start();
-}
-
-$pageTitle = $pageTitle ?? config('site_name');
-$pageDescription = $pageDescription ?? config('site_description');
-$bodyClass = $bodyClass ?? '';
-$showNav = $showNav ?? false;
-?>
 <!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="<?= e($pageDescription) ?>">
-    <meta property="og:title" content="<?= e($pageTitle) ?>">
-    <meta property="og:description" content="<?= e($pageDescription) ?>">
+    <meta name="description" content="The requested page could not be found.">
+    <meta property="og:title" content="Page not found — Jeric Yambot">
+    <meta property="og:description" content="The requested page could not be found.">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#05070a">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%2305070A'/%3E%3Crect%20x='4'%20y='4'%20width='56'%20height='56'%20rx='11'%20fill='none'%20stroke='%2300F5FF'%20stroke-width='1.5'%20opacity='0.45'/%3E%3Ctext%20x='32'%20y='43'%20font-family='monospace'%20font-size='24'%20font-weight='700'%20fill='%2300F5FF'%20text-anchor='middle'%3EJEK%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= e(asset_url('css/style.css')) ?>">
-    <title><?= e($pageTitle) ?></title>
+    <link rel="stylesheet" href="/port-test/assets/css/style.css">
+    <title>Page not found — Jeric Yambot</title>
 </head>
-<body class="<?= e($bodyClass) ?>">
+<body class="blog-post-page">
 <svg class="svg-sprite" aria-hidden="true">
     <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
     <symbol id="icon-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
@@ -58,28 +46,8 @@ $showNav = $showNav ?? false;
 </svg>
 <div id="scroll-progress" aria-hidden="true"></div>
 <div id="cursor-glow" aria-hidden="true"></div>
-<?php if ($showNav): ?>
-<header class="site-header" id="site-header">
-    <nav class="nav-shell" aria-label="Primary navigation">
-        <a href="#top" class="brand">JEK<span>.</span></a>
-        <div class="desktop-nav">
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#experience">Experience</a>
-            <a href="#work">Work</a>
-            <a href="#contact">Contact</a>
-            <span class="availability"><span class="availability-dot"></span>Available</span>
-        </div>
-        <button class="mobile-menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
-            <?= icon('menu') ?>
-        </button>
-    </nav>
-    <div class="mobile-menu" id="mobile-menu">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#work">Work</a>
-        <a href="#contact">Contact</a>
-    </div>
-</header>
-<?php endif; ?>
+<canvas class="code-background" data-code-background aria-hidden="true"></canvas>
+<main class="not-found-shell"><h1>404</h1><p class="muted">The requested page could not be found.</p><a href="/port-test/" class="mono-label primary"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-left"></use></svg> Back home</a></main>
+<script src="/port-test/assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://webdeveloperjek.github.io/port-test/sitemap.xml

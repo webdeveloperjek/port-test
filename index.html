@@ -1,22 +1,73 @@
-<?php
-declare(strict_types=1);
-
-require __DIR__ . '/includes/functions.php';
-require __DIR__ . '/includes/data.php';
-
-$pageTitle = 'Jeric Yambot — Digital Craftsman';
-$pageDescription = 'Web & WordPress Developer, Website Optimization Specialist, and SEO Specialist with nine years of experience.';
-$bodyClass = 'portfolio-page';
-$showNav = true;
-$showFooter = true;
-$categories = ['All'];
-foreach ($projects as $project) {
-    if (!in_array($project['category'], $categories, true)) {
-        $categories[] = $project['category'];
-    }
-}
-require __DIR__ . '/includes/header.php';
-?>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Web &amp; WordPress Developer, Website Optimization Specialist, and SEO Specialist with nine years of experience.">
+    <meta property="og:title" content="Jeric Yambot — Digital Craftsman">
+    <meta property="og:description" content="Web &amp; WordPress Developer, Website Optimization Specialist, and SEO Specialist with nine years of experience.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#05070a">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%2305070A'/%3E%3Crect%20x='4'%20y='4'%20width='56'%20height='56'%20rx='11'%20fill='none'%20stroke='%2300F5FF'%20stroke-width='1.5'%20opacity='0.45'/%3E%3Ctext%20x='32'%20y='43'%20font-family='monospace'%20font-size='24'%20font-weight='700'%20fill='%2300F5FF'%20text-anchor='middle'%3EJEK%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/port-test/assets/css/style.css">
+    <title>Jeric Yambot — Digital Craftsman</title>
+</head>
+<body class="portfolio-page">
+<svg class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="icon-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
+    <symbol id="icon-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="icon-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92Z"/></symbol>
+    <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20M12 2a15.3 15.3 0 0 0 0 20"/></symbol>
+    <symbol id="icon-briefcase" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12h20M10 12v2h4v-2"/></symbol>
+    <symbol id="icon-graduation" viewBox="0 0 24 24"><path d="m22 10-10-5L2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="icon-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="icon-building" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M8 10h.01M16 10h.01M8 14h.01M16 14h.01"/></symbol>
+    <symbol id="icon-badge-check" viewBox="0 0 24 24"><path d="M12 2.5 15 4l3.3.2.8 3.2 2.2 2.5-1.7 2.8-.4 3.3-3.1 1.2L12 21.5 9 20l-3.3-.2-.8-3.2-2.2-2.5 1.7-2.8.4-3.3 3.1-1.2Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="icon-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7.4A5.8 5.8 0 0 0 19.3 3 5.4 5.4 0 0 0 19.1 0S17.9-.4 15 1.5a13.4 13.4 0 0 0-6 0C6.1-.4 4.9 0 4.9 0A5.4 5.4 0 0 0 4.7 3a5.8 5.8 0 0 0-1.5 4.1c0 5.8 3.5 7 6.8 7.4A4.8 4.8 0 0 0 9 18v4M9 19c-3 .9-3-1.5-4-2"/></symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></symbol>
+</svg>
+<div id="scroll-progress" aria-hidden="true"></div>
+<div id="cursor-glow" aria-hidden="true"></div>
+<header class="site-header" id="site-header">
+    <nav class="nav-shell" aria-label="Primary navigation">
+        <a href="#top" class="brand">JEK<span>.</span></a>
+        <div class="desktop-nav">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#work">Work</a>
+            <a href="#contact">Contact</a>
+            <span class="availability"><span class="availability-dot"></span>Available</span>
+        </div>
+        <button class="mobile-menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-menu"></use></svg>        </button>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+    </div>
+</header>
 <div id="preloader" class="preloader" aria-hidden="true">
     <div class="preloader-glow"></div>
     <div class="preloader-center">
@@ -50,12 +101,12 @@ require __DIR__ . '/includes/header.php';
                     <span>9 years</span> at the intersection of clean code, sharp design, and search dominance.
                 </p>
                 <div class="hero-actions reveal">
-                    <a href="#work" class="button button-primary magnetic">View Work <?= icon('arrow-down') ?></a>
+                    <a href="#work" class="button button-primary magnetic">View Work <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-down"></use></svg></a>
                     <a href="#contact" class="button button-outline magnetic">Initiate Contact</a>
                 </div>
                 <div class="hero-details mono-label muted reveal">
-                    <span><?= icon('map-pin') ?> Angeles City, PH</span>
-                    <span><?= icon('mail') ?> jericyambot134@gmail.com</span>
+                    <span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-map-pin"></use></svg> Angeles City, PH</span>
+                    <span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg> jericyambot134@gmail.com</span>
                 </div>
             </div>
             <div class="terminal-card glass-panel reveal">
@@ -64,19 +115,12 @@ require __DIR__ . '/includes/header.php';
                     <span class="mono-label muted">jek@portfolio: ~</span>
                 </div>
                 <div class="terminal-body">
-                    <?php
-                    $terminalLines = [
-                        ['whoami', 'jeric_yambot'],
-                        ['role', 'Developer | Web Opt. Specialist'],
-                        ['experience', '9yrs // shipping since 2017'],
-                        ['langs', 'Php, Javascript, Jquery, Ajax, Css + HTML'],
-                        ['status', 'accepting_freelance'],
-                    ];
-                    foreach ($terminalLines as $line):
-                    ?>
-                        <div class="terminal-line"><span class="primary">$</span><span class="muted"><?= e($line[0]) ?></span><span>→ <?= e($line[1]) ?></span></div>
-                    <?php endforeach; ?>
-                    <div class="terminal-line local-time-line"><span class="primary">$</span><span class="muted terminal-cursor">local_time</span><span id="local-time">--:--:-- · Asia/Manila</span></div>
+                                            <div class="terminal-line"><span class="primary">$</span><span class="muted">whoami</span><span>→ jeric_yambot</span></div>
+                                            <div class="terminal-line"><span class="primary">$</span><span class="muted">role</span><span>→ Developer | Web Opt. Specialist</span></div>
+                                            <div class="terminal-line"><span class="primary">$</span><span class="muted">experience</span><span>→ 9yrs // shipping since 2017</span></div>
+                                            <div class="terminal-line"><span class="primary">$</span><span class="muted">langs</span><span>→ Php, Javascript, Jquery, Ajax, Css + HTML</span></div>
+                                            <div class="terminal-line"><span class="primary">$</span><span class="muted">status</span><span>→ accepting_freelance</span></div>
+                                        <div class="terminal-line local-time-line"><span class="primary">$</span><span class="muted terminal-cursor">local_time</span><span id="local-time">--:--:-- · Asia/Manila</span></div>
                 </div>
             </div>
         </div>
@@ -89,7 +133,7 @@ require __DIR__ . '/includes/header.php';
             <div class="about-grid">
                 <div class="portrait-wrap reveal">
                     <div class="portrait-frame">
-                        <img src="<?= e(asset_url('images/profile.png')) ?>" alt="Jeric Yambot portrait" width="800" height="800">
+                        <img src="/port-test/assets/images/profile.png" alt="Jeric Yambot portrait" width="800" height="800">
                         <div class="portrait-gradient"></div>
                     </div>
                     <div class="est-badge glass-panel mono-label primary">EST. 2017</div>
@@ -99,35 +143,31 @@ require __DIR__ . '/includes/header.php';
                     <p class="muted reveal">The finest in Website Development, Search Engine Optimization, and professional graphic design. I let businesses shine with the latest design techniques contemporary technology has to offer — every project custom-designed, sleek, clean, and functional.</p>
                     <p class="muted reveal">A degree holder in Information Technology specialized in Web Application Development. I manage front-end and back-end development, generate plug-ins and themes, monitor performance, and develop optimization strategies that increase search engine rankings.</p>
                     <div class="about-actions reveal">
-                        <a href="<?= e(site_url('cv')) ?>" class="button button-primary">View CV</a>
+                        <a href="/port-test/cv" class="button button-primary">View CV</a>
                         <a href="#contact" class="button button-outline">Let’s talk</a>
                     </div>
                     <div class="facts-grid">
-                        <?php
-                        $facts = [
-                            ['briefcase', 'Freelance', 'Available'],
-                            ['graduation', 'Degree', 'BS Information Technology'],
-                            ['map-pin', 'Location', 'Angeles City, Pampanga'],
-                            ['clock', 'Experience', '9 Years'],
-                        ];
-                        foreach ($facts as $fact):
-                        ?>
-                        <div class="fact-card glass-panel reveal">
-                            <?= icon($fact[0]) ?>
-                            <div><span class="mono-label muted"><?= e($fact[1]) ?></span><strong><?= e($fact[2]) ?></strong></div>
+                                                <div class="fact-card glass-panel reveal">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-briefcase"></use></svg>                            <div><span class="mono-label muted">Freelance</span><strong>Available</strong></div>
                         </div>
-                        <?php endforeach; ?>
-                    </div>
+                                                <div class="fact-card glass-panel reveal">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-graduation"></use></svg>                            <div><span class="mono-label muted">Degree</span><strong>BS Information Technology</strong></div>
+                        </div>
+                                                <div class="fact-card glass-panel reveal">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-map-pin"></use></svg>                            <div><span class="mono-label muted">Location</span><strong>Angeles City, Pampanga</strong></div>
+                        </div>
+                                                <div class="fact-card glass-panel reveal">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg>                            <div><span class="mono-label muted">Experience</span><strong>9 Years</strong></div>
+                        </div>
+                                            </div>
                 </div>
             </div>
             <div class="stats-grid">
-                <?php
-                $stats = [[50, '+', 'Happy Clients'], [80, '+', 'Projects Shipped'], [9, '', 'Years Experience'], [1500, '+', 'Hours Support']];
-                foreach ($stats as $stat):
-                ?>
-                    <div class="stat-card reveal"><strong><span class="count-up" data-count="<?= e($stat[0]) ?>">0</span><?= e($stat[1]) ?></strong><span class="mono-label muted"><?= e($stat[2]) ?></span></div>
-                <?php endforeach; ?>
-            </div>
+                                    <div class="stat-card reveal"><strong><span class="count-up" data-count="50">0</span>+</strong><span class="mono-label muted">Happy Clients</span></div>
+                                    <div class="stat-card reveal"><strong><span class="count-up" data-count="80">0</span>+</strong><span class="mono-label muted">Projects Shipped</span></div>
+                                    <div class="stat-card reveal"><strong><span class="count-up" data-count="9">0</span></strong><span class="mono-label muted">Years Experience</span></div>
+                                    <div class="stat-card reveal"><strong><span class="count-up" data-count="1500">0</span>+</strong><span class="mono-label muted">Hours Support</span></div>
+                            </div>
         </div>
     </section>
 
@@ -137,20 +177,131 @@ require __DIR__ . '/includes/header.php';
             <h2 class="section-title reveal">Proficiency, <span>quantified</span>.</h2>
             <p class="section-lead muted reveal">A well-rounded skill set spanning design, development, and performance — the full spectrum of bringing a digital vision to life.</p>
             <div class="skill-groups">
-                <?php foreach ($skills as $group): ?>
-                    <article class="skill-card glass-panel reveal">
-                        <header><h3><?= e($group['name']) ?></h3><span class="mono-label primary"><?= e($group['tag']) ?></span></header>
+                                    <article class="skill-card glass-panel reveal">
+                        <header><h3>Interface Layer</h3><span class="mono-label primary">frontend</span></header>
                         <div class="skill-list">
-                            <?php foreach ($group['items'] as $skill): ?>
-                                <div class="skill-row">
-                                    <div><span><?= e($skill['name']) ?></span><strong class="mono-label primary"><?= e($skill['level']) ?>%</strong></div>
-                                    <div class="skill-track"><span data-level="<?= e($skill['level']) ?>"></span></div>
+                                                            <div class="skill-row">
+                                    <div><span>HTML5</span><strong class="mono-label primary">100%</strong></div>
+                                    <div class="skill-track"><span data-level="100"></span></div>
                                 </div>
-                            <?php endforeach; ?>
-                        </div>
+                                                            <div class="skill-row">
+                                    <div><span>CSS / LESS / SASS</span><strong class="mono-label primary">90%</strong></div>
+                                    <div class="skill-track"><span data-level="90"></span></div>
+                                </div>
+                                                            <div class="skill-row">
+                                    <div><span>Bootstrap</span><strong class="mono-label primary">100%</strong></div>
+                                    <div class="skill-track"><span data-level="100"></span></div>
+                                </div>
+                                                            <div class="skill-row">
+                                    <div><span>JavaScript / jQuery / Ajax</span><strong class="mono-label primary">85%</strong></div>
+                                    <div class="skill-track"><span data-level="85"></span></div>
+                                </div>
+                                                            <div class="skill-row">
+                                    <div><span>Figma &amp; Adobe XD</span><strong class="mono-label primary">99%</strong></div>
+                                    <div class="skill-track"><span data-level="99"></span></div>
+                                </div>
+                                                            <div class="skill-row">
+                                    <div><span>React / Vite</span><strong class="mono-label primary">88%</strong></div>
+                                    <div class="skill-track"><span data-level="88"></span></div>
+                                </div>
+                                                    </div>
                     </article>
-                <?php endforeach; ?>
-            </div>
+                                    <article class="skill-card glass-panel reveal">
+                        <header><h3>Core Engine</h3><span class="mono-label primary">backend</span></header>
+                        <div class="skill-list">
+                                                            <div class="skill-row">
+                                    <div><span>PHP</span><strong class="mono-label primary">98%</strong></div>
+                                    <div class="skill-track"><span data-level="98"></span></div>
+                                </div>
+                                                            <div class="skill-row">
+                                    <div><span>WordPress / Custom Plugins &amp; Themes</span><strong class="mono-label primary">100%</strong></div>
+                                    <div class="skill-track"><span data-level="100"></span></div>
+                                </div>
+                                                            <div class="skill-row">
+                                    <div><span>WooCommerce &amp; Plugin Customization</span><strong class="mono-label primary">100%</strong></div>
+                                    <div class="skill-track"><span data-level="100"></span></div>
+                                </div>
+                                                            <div class="skill-row">
+                                    <div><span>WooCommerce Extensions (Quote, Swatches, Hooks)</span><strong class="mono-label primary">100%</strong></div>
+                                    <div class="skill-track"><span data-level="100"></span></div>
+                                </div>
+                                                            <div class="skill-row">
+                                    <div><span>PrintIQ System (Printing Co.)</span><strong class="mono-label primary">85%</strong></div>
+                                    <div class="skill-track"><span data-level="85"></span></div>
+                                </div>
+                                                            <div class="skill-row">
+                                    <div><span>Cloud Hosting / DNS / SSL / CNAME</span><strong class="mono-label primary">99%</strong></div>
+                                    <div class="skill-track"><span data-level="99"></span></div>
+                                </div>
+                                                    </div>
+                    </article>
+                                    <article class="skill-card glass-panel reveal">
+                        <header><h3>SEO &amp; Performance</h3><span class="mono-label primary">optimization</span></header>
+                        <div class="skill-list">
+                                                            <div class="skill-row">
+                                    <div><span>SEO (Yoast) &amp; Programmatic SEO</span><strong class="mono-label primary">99%</strong></div>
+                                    <div class="skill-track"><span data-level="99"></span></div>
+                                </div>
+                                                            <div class="skill-row">
+                                    <div><span>Semrush — On-Page &amp; Technical</span><strong class="mono-label primary">99%</strong></div>
+                                    <div class="skill-track"><span data-level="99"></span></div>
+                                </div>
+                                                            <div class="skill-row">
+                                    <div><span>Core Web Vitals / Lighthouse / GA</span><strong class="mono-label primary">99%</strong></div>
+                                    <div class="skill-track"><span data-level="99"></span></div>
+                                </div>
+                                                            <div class="skill-row">
+                                    <div><span>Schema / Data Structure / LLMS.txt (AI)</span><strong class="mono-label primary">99%</strong></div>
+                                    <div class="skill-track"><span data-level="99"></span></div>
+                                </div>
+                                                            <div class="skill-row">
+                                    <div><span>GoHigh Level Migration / DNS Validation</span><strong class="mono-label primary">99%</strong></div>
+                                    <div class="skill-track"><span data-level="99"></span></div>
+                                </div>
+                                                            <div class="skill-row">
+                                    <div><span>Microsoft Clarity</span><strong class="mono-label primary">99%</strong></div>
+                                    <div class="skill-track"><span data-level="99"></span></div>
+                                </div>
+                                                    </div>
+                    </article>
+                                    <article class="skill-card glass-panel reveal">
+                        <header><h3>Design &amp; Platforms</h3><span class="mono-label primary">design</span></header>
+                        <div class="skill-list">
+                                                            <div class="skill-row">
+                                    <div><span>Adobe Photoshop</span><strong class="mono-label primary">99%</strong></div>
+                                    <div class="skill-track"><span data-level="99"></span></div>
+                                </div>
+                                                            <div class="skill-row">
+                                    <div><span>Adobe Illustrator</span><strong class="mono-label primary">90%</strong></div>
+                                    <div class="skill-track"><span data-level="90"></span></div>
+                                </div>
+                                                            <div class="skill-row">
+                                    <div><span>Thrive Themes &amp; Thrive Architect</span><strong class="mono-label primary">99%</strong></div>
+                                    <div class="skill-track"><span data-level="99"></span></div>
+                                </div>
+                                                            <div class="skill-row">
+                                    <div><span>Elementor / Divi</span><strong class="mono-label primary">85%</strong></div>
+                                    <div class="skill-track"><span data-level="85"></span></div>
+                                </div>
+                                                            <div class="skill-row">
+                                    <div><span>Deconetwork (Apparel Printing)</span><strong class="mono-label primary">99%</strong></div>
+                                    <div class="skill-track"><span data-level="99"></span></div>
+                                </div>
+                                                            <div class="skill-row">
+                                    <div><span>MailChimp / Vision6 / ActiveCampaign</span><strong class="mono-label primary">100%</strong></div>
+                                    <div class="skill-track"><span data-level="100"></span></div>
+                                </div>
+                                                            <div class="skill-row">
+                                    <div><span>SquareSpace Setup to Finish</span><strong class="mono-label primary">99%</strong></div>
+                                    <div class="skill-track"><span data-level="99"></span></div>
+                                </div>
+                                                            <div class="skill-row">
+                                    <div><span>WP Plugin Suite (ACF, Gravity, Smart Slider, WP Rocket)</span><strong class="mono-label primary">99%</strong></div>
+                                    <div class="skill-track"><span data-level="99"></span></div>
+                                </div>
+                                                    </div>
+                    </article>
+                            </div>
         </div>
     </section>
 
@@ -160,29 +311,102 @@ require __DIR__ . '/includes/header.php';
             <h2 class="section-title reveal">A track record of <span>shipping</span>.</h2>
             <p class="section-lead muted reveal">Six roles across printing, e-commerce, legal, and manufacturing — every one built around real business outcomes.</p>
             <div class="timeline">
-                <?php foreach ($experiences as $experience): ?>
-                    <article class="timeline-item reveal">
+                                    <article class="timeline-item reveal">
                         <span class="timeline-dot"></span>
                         <div class="timeline-meta">
-                            <div class="mono-label primary"><?= icon('calendar') ?> <?= e($experience['period']) ?></div>
-                            <h3><?= e($experience['role']) ?></h3>
-                            <p class="muted"><?= icon('building') ?> <?= e($experience['org']) ?></p>
+                            <div class="mono-label primary"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-calendar"></use></svg> 2019 — Present</div>
+                            <h3>Fullstack Developer — Full-time</h3>
+                            <p class="muted"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-building"></use></svg> Same Day Printing · Melbourne, AU (outsourced)</p>
                         </div>
                         <div class="timeline-content glass-panel">
                             <ul>
-                                <?php foreach ($experience['points'] as $point): ?><li><?= e($point) ?></li><?php endforeach; ?>
-                            </ul>
-                            <?php if (!empty($experience['links'])): ?>
-                                <div class="timeline-links">
-                                    <?php foreach ($experience['links'] as $link): ?>
-                                        <a href="<?= e($link['url']) ?>" target="_blank" rel="noopener noreferrer"><?= e($link['label']) ?> <?= icon('external') ?></a>
-                                    <?php endforeach; ?>
-                                </div>
-                            <?php endif; ?>
-                        </div>
+                                <li>Manage front-end &amp; back-end development across multiple high-traffic sites.</li><li>Hardcoded plugins &amp; functions: product pricing calculator, box &amp; sleeve size calculator, conditional product displays &amp; forms.</li><li>Build &amp; launch custom WordPress sites with various third-party API &amp; hooks integrations.</li><li>Assist with migrating websites to new hosting environments.</li><li>Customize plug-ins and themes; custom WooCommerce hooks &amp; styling.</li><li>On-page SEO, web optimization &amp; performance monitoring.</li><li>Keyword research via Semrush &amp; Yoast; keeping sites in organic Google search.</li><li>Email marketing: Mailchimp &amp; ActiveCampaign.</li><li>Manage marketing dept. — assets for social &amp; email campaigns, mockups, photoshoots &amp; illustrations.</li><li>Campaign metric monitoring via Google Analytics.</li>                            </ul>
+                                                            <div class="timeline-links">
+                                                                            <a href="https://samedayprinting.com.au/" target="_blank" rel="noopener noreferrer">samedayprinting.com.au <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg></a>
+                                                                            <a href="https://samedaytees.com.au/" target="_blank" rel="noopener noreferrer">samedaytees.com.au <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg></a>
+                                                                            <a href="https://somedayprinting.com.au/" target="_blank" rel="noopener noreferrer">somedayprinting.com.au <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg></a>
+                                                                            <a href="https://system.samedayprinting.com.au/login.php" target="_blank" rel="noopener noreferrer">KPI System <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg></a>
+                                                                            <a href="https://wordpressmu-1210334-4288504.cloudwaysapps.com/" target="_blank" rel="noopener noreferrer">Sandbox Dev Site <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg></a>
+                                                                    </div>
+                                                    </div>
                     </article>
-                <?php endforeach; ?>
-            </div>
+                                    <article class="timeline-item reveal">
+                        <span class="timeline-dot"></span>
+                        <div class="timeline-meta">
+                            <div class="mono-label primary"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-calendar"></use></svg> 2021 — Contract</div>
+                            <h3>Fullstack Developer — Part-time</h3>
+                            <p class="muted"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-building"></use></svg> Crafted Artsteel Online</p>
+                        </div>
+                        <div class="timeline-content glass-panel">
+                            <ul>
+                                <li>Designed and developed the full e-commerce experience end-to-end.</li>                            </ul>
+                                                            <div class="timeline-links">
+                                                                            <a href="https://craftedartsteel.online/" target="_blank" rel="noopener noreferrer">craftedartsteel.online <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg></a>
+                                                                    </div>
+                                                    </div>
+                    </article>
+                                    <article class="timeline-item reveal">
+                        <span class="timeline-dot"></span>
+                        <div class="timeline-meta">
+                            <div class="mono-label primary"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-calendar"></use></svg> 2021 — Contract</div>
+                            <h3>WordPress Developer — Freelancer</h3>
+                            <p class="muted"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-building"></use></svg> J. Darden Insurance &amp; Financial Service · US</p>
+                        </div>
+                        <div class="timeline-content glass-panel">
+                            <ul>
+                                <li>Delivered a custom WordPress build for a US-based financial services firm.</li>                            </ul>
+                                                            <div class="timeline-links">
+                                                                            <a href="https://jackdarden.com/" target="_blank" rel="noopener noreferrer">jackdarden.com <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg></a>
+                                                                    </div>
+                                                    </div>
+                    </article>
+                                    <article class="timeline-item reveal">
+                        <span class="timeline-dot"></span>
+                        <div class="timeline-meta">
+                            <div class="mono-label primary"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-calendar"></use></svg> 2019</div>
+                            <h3>Chief Webmaster</h3>
+                            <p class="muted"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-building"></use></svg> Arsteel Wrought Iron Works</p>
+                        </div>
+                        <div class="timeline-content glass-panel">
+                            <ul>
+                                <li>Led the web presence including a dedicated mobile site build.</li>                            </ul>
+                                                            <div class="timeline-links">
+                                                                            <a href="https://www.artsteel.ph/" target="_blank" rel="noopener noreferrer">artsteel.ph <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg></a>
+                                                                            <a href="http://mobile.artsteel.ph/" target="_blank" rel="noopener noreferrer">mobile.artsteel.ph <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg></a>
+                                                                    </div>
+                                                    </div>
+                    </article>
+                                    <article class="timeline-item reveal">
+                        <span class="timeline-dot"></span>
+                        <div class="timeline-meta">
+                            <div class="mono-label primary"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-calendar"></use></svg> 2018</div>
+                            <h3>Fullstack System Developer</h3>
+                            <p class="muted"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-building"></use></svg> VTD Law — Employee Management System</p>
+                        </div>
+                        <div class="timeline-content glass-panel">
+                            <ul>
+                                <li>Built a fullstack internal system for law office employee management.</li>                            </ul>
+                                                            <div class="timeline-links">
+                                                                            <a href="https://www.vtdlaw.ph/" target="_blank" rel="noopener noreferrer">vtdlaw.ph <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg></a>
+                                                                    </div>
+                                                    </div>
+                    </article>
+                                    <article class="timeline-item reveal">
+                        <span class="timeline-dot"></span>
+                        <div class="timeline-meta">
+                            <div class="mono-label primary"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-calendar"></use></svg> 2017 — 2019</div>
+                            <h3>Fullstack Developer &amp; Graphic Designer</h3>
+                            <p class="muted"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-building"></use></svg> Kinman Noiseless Guitar Pickups</p>
+                        </div>
+                        <div class="timeline-content glass-panel">
+                            <ul>
+                                <li>Maintained and developed the global brand site and mobile experience.</li>                            </ul>
+                                                            <div class="timeline-links">
+                                                                            <a href="https://kinman.com/" target="_blank" rel="noopener noreferrer">kinman.com <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg></a>
+                                                                    </div>
+                                                    </div>
+                    </article>
+                            </div>
         </div>
     </section>
 
@@ -192,27 +416,73 @@ require __DIR__ . '/includes/header.php';
             <h2 class="section-title reveal">Foundation & <span>continuous learning</span>.</h2>
             <div class="education-grid">
                 <article class="education-card glass-panel reveal">
-                    <span class="pill primary"><?= icon('graduation') ?> Education</span>
+                    <span class="pill primary"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-graduation"></use></svg> Education</span>
                     <h3>Bachelor of Science in Information Technology</h3>
                     <p class="primary">Major in Web Application Programming</p>
-                    <div class="mono-label muted"><?= icon('calendar') ?> 2013 — 2017</div>
+                    <div class="mono-label muted"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-calendar"></use></svg> 2013 — 2017</div>
                     <p class="muted">Nueva Ecija University of Science and Technology</p>
-                    <div class="award-list"><span><?= icon('award') ?> Gold Medalist — Baseball</span><span><?= icon('award') ?> Academic Scholar Awardee</span></div>
+                    <div class="award-list"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-award"></use></svg> Gold Medalist — Baseball</span><span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-award"></use></svg> Academic Scholar Awardee</span></div>
                 </article>
                 <div class="certificate-column">
                     <span class="mono-label muted"><span class="primary">//</span> training · seminars · certificates</span>
                     <div class="certificate-list">
-                        <?php foreach ($certificates as $certificate): ?>
-                            <article class="certificate-item reveal">
-                                <span class="certificate-dot"><?= icon('badge-check') ?></span>
+                                                    <article class="certificate-item reveal">
+                                <span class="certificate-dot"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-badge-check"></use></svg></span>
                                 <div class="glass-panel">
-                                    <header><span class="mono-label primary"><?= e($certificate['org']) ?></span><time class="mono-label muted"><?= e($certificate['date']) ?></time></header>
-                                    <h4><?= e($certificate['title']) ?></h4>
-                                    <p class="muted"><?= e($certificate['venue']) ?></p>
+                                    <header><span class="mono-label primary">Google I/O</span><time class="mono-label muted">April 2017</time></header>
+                                    <h4>Google I/O Roadshow</h4>
+                                    <p class="muted">Nueva Ecija University of Science and Technology</p>
                                 </div>
                             </article>
-                        <?php endforeach; ?>
-                    </div>
+                                                    <article class="certificate-item reveal">
+                                <span class="certificate-dot"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-badge-check"></use></svg></span>
+                                <div class="glass-panel">
+                                    <header><span class="mono-label primary">CertiProf</span><time class="mono-label muted">July 2020</time></header>
+                                    <h4>Scrum Foundation Professional Certificate</h4>
+                                    <p class="muted">ID: CLVPBDFYPV-SLZHVZJS-XHMWPSRTHC</p>
+                                </div>
+                            </article>
+                                                    <article class="certificate-item reveal">
+                                <span class="certificate-dot"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-badge-check"></use></svg></span>
+                                <div class="glass-panel">
+                                    <header><span class="mono-label primary">Alison</span><time class="mono-label muted">July 2020</time></header>
+                                    <h4>Adobe Photoshop CS6 Essential Tools</h4>
+                                    <p class="muted">ID: 1759-17540377</p>
+                                </div>
+                            </article>
+                                                    <article class="certificate-item reveal">
+                                <span class="certificate-dot"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-badge-check"></use></svg></span>
+                                <div class="glass-panel">
+                                    <header><span class="mono-label primary">Alison</span><time class="mono-label muted">July 2021</time></header>
+                                    <h4>Build WordPress Sites That Attract Free Traffic</h4>
+                                    <p class="muted">ID: 2070-17540377</p>
+                                </div>
+                            </article>
+                                                    <article class="certificate-item reveal">
+                                <span class="certificate-dot"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-badge-check"></use></svg></span>
+                                <div class="glass-panel">
+                                    <header><span class="mono-label primary">Alison</span><time class="mono-label muted">Feb 2022</time></header>
+                                    <h4>WordPress, Divi and Elementor</h4>
+                                    <p class="muted">ID: 4434-17540377</p>
+                                </div>
+                            </article>
+                                                    <article class="certificate-item reveal">
+                                <span class="certificate-dot"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-badge-check"></use></svg></span>
+                                <div class="glass-panel">
+                                    <header><span class="mono-label primary">Alison</span><time class="mono-label muted">May 2022</time></header>
+                                    <h4>User Interface Design With Figma</h4>
+                                    <p class="muted">ID: 4304-17540377</p>
+                                </div>
+                            </article>
+                                                    <article class="certificate-item reveal">
+                                <span class="certificate-dot"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-badge-check"></use></svg></span>
+                                <div class="glass-panel">
+                                    <header><span class="mono-label primary">Searchable.com</span><time class="mono-label muted">Jan 2026</time></header>
+                                    <h4>AI Summit 2026 Webinar</h4>
+                                    <p class="muted">Online Webinar</p>
+                                </div>
+                            </article>
+                                            </div>
                 </div>
             </div>
         </div>
@@ -224,36 +494,116 @@ require __DIR__ . '/includes/header.php';
             <div class="project-heading">
                 <h2 class="section-title reveal">Selected <span>projects</span>.</h2>
                 <div class="project-filters reveal" role="group" aria-label="Filter projects">
-                    <?php foreach ($categories as $i => $category): ?>
-                        <button type="button" data-filter="<?= e($category) ?>" class="<?= $i === 0 ? 'active' : '' ?>"><?= e($category) ?></button>
-                    <?php endforeach; ?>
-                </div>
+                                            <button type="button" data-filter="All" class="active">All</button>
+                                            <button type="button" data-filter="Fullstack" class="">Fullstack</button>
+                                            <button type="button" data-filter="Web / WooCommerce" class="">Web / WooCommerce</button>
+                                            <button type="button" data-filter="Plugin Dev" class="">Plugin Dev</button>
+                                            <button type="button" data-filter="SEO / Data" class="">SEO / Data</button>
+                                            <button type="button" data-filter="SEO / AI" class="">SEO / AI</button>
+                                            <button type="button" data-filter="Optimization" class="">Optimization</button>
+                                            <button type="button" data-filter="Web" class="">Web</button>
+                                            <button type="button" data-filter="Behance" class="">Behance</button>
+                                    </div>
             </div>
             <div class="project-grid" id="project-grid">
-                <?php foreach ($projects as $index => $project): ?>
-                    <article class="project-card glass-panel reveal" data-category="<?= e($project['category']) ?>" data-project-index="<?= e($index) ?>" tabindex="0" role="button" aria-label="Open <?= e($project['title']) ?> project">
+                                    <article class="project-card glass-panel reveal" data-category="Fullstack" data-project-index="0" tabindex="0" role="button" aria-label="Open KPI Tracking System project">
                         <div class="project-image">
-                            <img src="<?= e($project['img']) ?>" alt="<?= e($project['title']) ?>" loading="lazy">
-                            <span class="project-category mono-label primary"><?= e($project['category']) ?></span>
-                            <?php if (count($project['gallery']) > 1): ?><span class="project-shots mono-label"><i></i><?= count($project['gallery']) ?> shots</span><?php endif; ?>
-                            <span class="project-open"><?= icon('arrow-up-right') ?></span>
+                            <img src="/port-test/assets/images/projects/kpi-tracker.jpg" alt="KPI Tracking System" loading="lazy">
+                            <span class="project-category mono-label primary">Fullstack</span>
+                            <span class="project-shots mono-label"><i></i>2 shots</span>                            <span class="project-open"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></span>
                         </div>
-                        <div class="project-copy"><h3><?= e($project['title']) ?></h3><p class="muted"><?= e($project['desc']) ?></p><div class="tag-list"><?php foreach ($project['tags'] as $tag): ?><span><?= e($tag) ?></span><?php endforeach; ?></div></div>
+                        <div class="project-copy"><h3>KPI Tracking System</h3><p class="muted">Internal KPI tracking system for Same Day Printing — dashboards, reporting, and operational analytics.</p><div class="tag-list"><span>WordPress</span><span>PHP</span><span>Custom Plugin</span><span>Analytics</span></div></div>
                     </article>
-                <?php endforeach; ?>
-            </div>
+                                    <article class="project-card glass-panel reveal" data-category="Web / WooCommerce" data-project-index="1" tabindex="0" role="button" aria-label="Open Same Day Printing project">
+                        <div class="project-image">
+                            <img src="/port-test/assets/images/projects/same-day-printing.webp" alt="Same Day Printing" loading="lazy">
+                            <span class="project-category mono-label primary">Web / WooCommerce</span>
+                            <span class="project-shots mono-label"><i></i>2 shots</span>                            <span class="project-open"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></span>
+                        </div>
+                        <div class="project-copy"><h3>Same Day Printing</h3><p class="muted">High-traffic print e-commerce platform with WooCommerce, custom product builders, and quote flows.</p><div class="tag-list"><span>WordPress</span><span>WooCommerce</span><span>SEO</span><span>PrintIQ</span></div></div>
+                    </article>
+                                    <article class="project-card glass-panel reveal" data-category="Plugin Dev" data-project-index="2" tabindex="0" role="button" aria-label="Open WooCommerce Plugin Suite project">
+                        <div class="project-image">
+                            <img src="/port-test/assets/images/projects/woocommerce-plugin-suite.png" alt="WooCommerce Plugin Suite" loading="lazy">
+                            <span class="project-category mono-label primary">Plugin Dev</span>
+                            <span class="project-shots mono-label"><i></i>2 shots</span>                            <span class="project-open"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></span>
+                        </div>
+                        <div class="project-copy"><h3>WooCommerce Plugin Suite</h3><p class="muted">Custom WooCommerce plugins: request-a-quote, variation swatches, conditional hooks &amp; filters.</p><div class="tag-list"><span>WooCommerce</span><span>Custom Hooks</span><span>PHP</span></div></div>
+                    </article>
+                                    <article class="project-card glass-panel reveal" data-category="Fullstack" data-project-index="3" tabindex="0" role="button" aria-label="Open Law Office System project">
+                        <div class="project-image">
+                            <img src="/port-test/assets/images/projects/vtd-law.jpg" alt="Law Office System" loading="lazy">
+                            <span class="project-category mono-label primary">Fullstack</span>
+                                                        <span class="project-open"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></span>
+                        </div>
+                        <div class="project-copy"><h3>Law Office System</h3><p class="muted">Fullstack employee management system built for VTD Law office operations.</p><div class="tag-list"><span>Fullstack</span><span>PHP</span><span>System</span></div></div>
+                    </article>
+                                    <article class="project-card glass-panel reveal" data-category="Plugin Dev" data-project-index="4" tabindex="0" role="button" aria-label="Open Request A Quote Plugin project">
+                        <div class="project-image">
+                            <img src="/port-test/assets/images/projects/request-quote-plugin.webp" alt="Request A Quote Plugin" loading="lazy">
+                            <span class="project-category mono-label primary">Plugin Dev</span>
+                                                        <span class="project-open"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></span>
+                        </div>
+                        <div class="project-copy"><h3>Request A Quote Plugin</h3><p class="muted">WooCommerce request-a-quote plugin integration with Addify — custom hooks and styling.</p><div class="tag-list"><span>WooCommerce</span><span>Addify</span><span>PHP</span></div></div>
+                    </article>
+                                    <article class="project-card glass-panel reveal" data-category="SEO / Data" data-project-index="5" tabindex="0" role="button" aria-label="Open Google Merchant Listings project">
+                        <div class="project-image">
+                            <img src="/port-test/assets/images/projects/google-merchant-data.webp" alt="Google Merchant Listings" loading="lazy">
+                            <span class="project-category mono-label primary">SEO / Data</span>
+                            <span class="project-shots mono-label"><i></i>3 shots</span>                            <span class="project-open"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></span>
+                        </div>
+                        <div class="project-copy"><h3>Google Merchant Listings</h3><p class="muted">Product data structure &amp; schema for Google Shopping listings — schema markup and feed optimization.</p><div class="tag-list"><span>Schema</span><span>Data Structure</span><span>Google Shopping</span></div></div>
+                    </article>
+                                    <article class="project-card glass-panel reveal" data-category="SEO / AI" data-project-index="6" tabindex="0" role="button" aria-label="Open AI Agent Optimization project">
+                        <div class="project-image">
+                            <img src="/port-test/assets/images/projects/ai-agent-optimization.webp" alt="AI Agent Optimization" loading="lazy">
+                            <span class="project-category mono-label primary">SEO / AI</span>
+                                                        <span class="project-open"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></span>
+                        </div>
+                        <div class="project-copy"><h3>AI Agent Optimization</h3><p class="muted">AI agent optimization using LLMS.txt — making sites discoverable and parseable by AI agents.</p><div class="tag-list"><span>LLMS.txt</span><span>AI</span><span>SEO</span></div></div>
+                    </article>
+                                    <article class="project-card glass-panel reveal" data-category="Optimization" data-project-index="7" tabindex="0" role="button" aria-label="Open Core Web Vitals Fixes project">
+                        <div class="project-image">
+                            <img src="/port-test/assets/images/projects/core-web-vitals.webp" alt="Core Web Vitals Fixes" loading="lazy">
+                            <span class="project-category mono-label primary">Optimization</span>
+                            <span class="project-shots mono-label"><i></i>2 shots</span>                            <span class="project-open"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></span>
+                        </div>
+                        <div class="project-copy"><h3>Core Web Vitals Fixes</h3><p class="muted">Performance engineering — Core Web Vitals fixes passing Google Lighthouse thresholds.</p><div class="tag-list"><span>Core Web Vitals</span><span>Lighthouse</span><span>Performance</span></div></div>
+                    </article>
+                                    <article class="project-card glass-panel reveal" data-category="Web" data-project-index="8" tabindex="0" role="button" aria-label="Open Squarespace Build project">
+                        <div class="project-image">
+                            <img src="/port-test/assets/images/projects/squarespace-build.webp" alt="Squarespace Build" loading="lazy">
+                            <span class="project-category mono-label primary">Web</span>
+                                                        <span class="project-open"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></span>
+                        </div>
+                        <div class="project-copy"><h3>Squarespace Build</h3><p class="muted">Complete Squarespace site build from setup to finish — design and content.</p><div class="tag-list"><span>Squarespace</span><span>Design</span><span>Setup</span></div></div>
+                    </article>
+                                    <article class="project-card glass-panel reveal" data-category="Behance" data-project-index="9" tabindex="0" role="button" aria-label="Open WordPress + WooCommerce + PrintIQ + Gforms project">
+                        <div class="project-image">
+                            <img src="/port-test/assets/images/projects/wordpress-printiq-case-study.svg" alt="WordPress + WooCommerce + PrintIQ + Gforms" loading="lazy">
+                            <span class="project-category mono-label primary">Behance</span>
+                                                        <span class="project-open"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></span>
+                        </div>
+                        <div class="project-copy"><h3>WordPress + WooCommerce + PrintIQ + Gforms</h3><p class="muted">Full WordPress e-commerce build with WooCommerce, PrintIQ integration, and Gravity Forms — featured case study on Behance.</p><div class="tag-list"><span>WordPress</span><span>WooCommerce</span><span>PrintIQ</span><span>Gravity Forms</span></div></div>
+                    </article>
+                            </div>
         </div>
     </section>
 
     <section id="behance" class="section section-border">
         <div class="container">
             <div class="section-label reveal"><span>06</span><i></i><strong>Behance / Case Studies</strong></div>
-            <div class="behance-heading"><h2 class="section-title reveal">Selected <span>showcase</span>.</h2><a href="https://www.behance.net/jericyambot" target="_blank" rel="noopener noreferrer" class="mono-label primary">View full Behance <?= icon('external') ?></a></div>
+            <div class="behance-heading"><h2 class="section-title reveal">Selected <span>showcase</span>.</h2><a href="https://www.behance.net/jericyambot" target="_blank" rel="noopener noreferrer" class="mono-label primary">View full Behance <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg></a></div>
             <div class="behance-grid">
-                <?php foreach ($behanceProjects as $projectId): ?>
-                    <div class="behance-frame glass-panel reveal"><iframe title="Behance project <?= e($projectId) ?>" src="https://www.behance.net/embed/project/<?= e($projectId) ?>?ilo0=1" loading="lazy" allowfullscreen></iframe></div>
-                <?php endforeach; ?>
-            </div>
+                                    <div class="behance-frame glass-panel reveal"><iframe title="Behance project 221310761" src="https://www.behance.net/embed/project/221310761?ilo0=1" loading="lazy" allowfullscreen></iframe></div>
+                                    <div class="behance-frame glass-panel reveal"><iframe title="Behance project 197510613" src="https://www.behance.net/embed/project/197510613?ilo0=1" loading="lazy" allowfullscreen></iframe></div>
+                                    <div class="behance-frame glass-panel reveal"><iframe title="Behance project 192217093" src="https://www.behance.net/embed/project/192217093?ilo0=1" loading="lazy" allowfullscreen></iframe></div>
+                                    <div class="behance-frame glass-panel reveal"><iframe title="Behance project 184058881" src="https://www.behance.net/embed/project/184058881?ilo0=1" loading="lazy" allowfullscreen></iframe></div>
+                                    <div class="behance-frame glass-panel reveal"><iframe title="Behance project 187065273" src="https://www.behance.net/embed/project/187065273?ilo0=1" loading="lazy" allowfullscreen></iframe></div>
+                                    <div class="behance-frame glass-panel reveal"><iframe title="Behance project 176281405" src="https://www.behance.net/embed/project/176281405?ilo0=1" loading="lazy" allowfullscreen></iframe></div>
+                                    <div class="behance-frame glass-panel reveal"><iframe title="Behance project 160904153" src="https://www.behance.net/embed/project/160904153?ilo0=1" loading="lazy" allowfullscreen></iframe></div>
+                                    <div class="behance-frame glass-panel reveal"><iframe title="Behance project 157680593" src="https://www.behance.net/embed/project/157680593?ilo0=1" loading="lazy" allowfullscreen></iframe></div>
+                            </div>
         </div>
     </section>
 
@@ -262,15 +612,31 @@ require __DIR__ . '/includes/header.php';
             <div class="section-label reveal"><span>07</span><i></i><strong>Blog / Field Notes</strong></div>
             <h2 class="section-title reveal">Notes from the <span>workbench</span>.</h2>
             <div class="blog-grid">
-                <?php foreach ($posts as $post): ?>
-                    <a href="<?= e(site_url('blog/' . $post['slug'])) ?>" class="blog-card glass-panel reveal">
-                        <div><span class="pill primary mono-label"><?= e($post['category']) ?></span><?= icon('arrow-up-right') ?></div>
-                        <h3><?= e($post['title']) ?></h3>
-                        <p class="muted"><?= e($post['excerpt']) ?></p>
-                        <time class="mono-label muted"><?= e(format_date($post['date'])) ?></time>
+                                    <a href="/port-test/blog/llms-txt-ai-agent-optimization" class="blog-card glass-panel reveal">
+                        <div><span class="pill primary mono-label">AI / SEO</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></div>
+                        <h3>LLMS.txt: Optimizing Your Site for AI Agents</h3>
+                        <p class="muted">As AI assistants become a primary discovery channel, a well-structured llms.txt gives language models an accurate map of your content. Here’s how to implement it.</p>
+                        <time class="mono-label muted">Jan 15, 2026</time>
                     </a>
-                <?php endforeach; ?>
-            </div>
+                                    <a href="/port-test/blog/core-web-vitals-fixes" class="blog-card glass-panel reveal">
+                        <div><span class="pill primary mono-label">Performance</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></div>
+                        <h3>Fixing Core Web Vitals: A Practical Field Guide</h3>
+                        <p class="muted">Core Web Vitals are how Google measures real-world UX — and the metrics most sites fail silently on until rankings dip. A field-tested order of operations.</p>
+                        <time class="mono-label muted">Nov 2, 2025</time>
+                    </a>
+                                    <a href="/port-test/blog/woocommerce-request-quote-hooks" class="blog-card glass-panel reveal">
+                        <div><span class="pill primary mono-label">WordPress</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></div>
+                        <h3>WooCommerce Request-a-Quote: Custom Hooks &amp; Filters</h3>
+                        <p class="muted">Off-the-shelf quote plugins get you 80% of the way. The last 20% — conditional fields, custom pricing logic, tailored emails — is where hooks and filters earn their keep.</p>
+                        <time class="mono-label muted">Aug 20, 2025</time>
+                    </a>
+                                    <a href="/port-test/blog/schema-google-shopping" class="blog-card glass-panel reveal">
+                        <div><span class="pill primary mono-label">SEO</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></div>
+                        <h3>Schema &amp; Data Structure for Google Shopping Listings</h3>
+                        <p class="muted">Getting products into Google Shopping is less about ad budget and more about data hygiene. Your feed is only as good as the structured data behind it.</p>
+                        <time class="mono-label muted">May 10, 2025</time>
+                    </a>
+                            </div>
         </div>
     </section>
 
@@ -283,21 +649,20 @@ require __DIR__ . '/includes/header.php';
                     <h2 class="section-title reveal">Let’s make it <span>happen</span>.</h2>
                     <p class="muted reveal">Whether you have an existing site or you’re building from the ground up, I can design, develop, and implement a website that fits your brand. Freelance availability is open.</p>
                     <div class="contact-list">
-                        <a href="mailto:jericyambot134@gmail.com" class="contact-item glass-panel reveal"><?= icon('mail') ?><span><small class="mono-label muted">Email</small><strong>jericyambot134@gmail.com</strong></span></a>
-                        <a href="tel:+639762099678" class="contact-item glass-panel reveal"><?= icon('phone') ?><span><small class="mono-label muted">Phone</small><strong>+63 976 209 9678</strong></span></a>
-                        <a href="https://www.behance.net/jericyambot" target="_blank" rel="noopener noreferrer" class="contact-item glass-panel reveal"><?= icon('globe') ?><span><small class="mono-label muted">Behance</small><strong>behance.net/jericyambot</strong></span></a>
-                        <div class="contact-item glass-panel reveal"><?= icon('map-pin') ?><span><small class="mono-label muted">Location</small><strong>Angeles City, Pampanga</strong></span></div>
+                        <a href="mailto:jericyambot134@gmail.com" class="contact-item glass-panel reveal"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg><span><small class="mono-label muted">Email</small><strong>jericyambot134@gmail.com</strong></span></a>
+                        <a href="tel:+639762099678" class="contact-item glass-panel reveal"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-phone"></use></svg><span><small class="mono-label muted">Phone</small><strong>+63 976 209 9678</strong></span></a>
+                        <a href="https://www.behance.net/jericyambot" target="_blank" rel="noopener noreferrer" class="contact-item glass-panel reveal"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-globe"></use></svg><span><small class="mono-label muted">Behance</small><strong>behance.net/jericyambot</strong></span></a>
+                        <div class="contact-item glass-panel reveal"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-map-pin"></use></svg><span><small class="mono-label muted">Location</small><strong>Angeles City, Pampanga</strong></span></div>
                     </div>
                 </div>
                 <div class="contact-form-card glass-panel reveal">
-                    <header><?= icon('terminal') ?><span class="mono-label muted">deploy_form.php</span></header>
-                    <form id="contact-form" action="<?= e(site_url('contact.php')) ?>" method="post" novalidate>
-                        <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
-                        <input class="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <header><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-terminal"></use></svg><span class="mono-label muted">deploy_message.js</span></header>
+                    <form id="contact-form" data-contact-email="jericyambot134@gmail.com" novalidate>
+                        
                         <label><span class="mono-label muted">your_name</span><input type="text" name="name" placeholder="Jane Doe" required maxlength="100"></label>
                         <label><span class="mono-label muted">email_address</span><input type="email" name="email" placeholder="jane@company.com" required maxlength="190"></label>
                         <label><span class="mono-label muted">message</span><textarea name="message" rows="5" placeholder="Tell me about your project..." required maxlength="5000"></textarea></label>
-                        <button type="submit" class="button button-primary contact-submit"><?= icon('send') ?><span>Deploy Message</span></button>
+                        <button type="submit" class="button button-primary contact-submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-send"></use></svg><span>Deploy Message</span></button>
                         <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
                     </form>
                 </div>
@@ -311,9 +676,9 @@ require __DIR__ . '/includes/header.php';
         <div class="modal-image-wrap">
             <img id="modal-image" src="" alt="">
             <div class="modal-image-overlay"></div>
-            <button type="button" class="modal-close" aria-label="Close project"><?= icon('x') ?></button>
-            <button type="button" class="modal-prev" aria-label="Previous image"><?= icon('chevron-left') ?></button>
-            <button type="button" class="modal-next" aria-label="Next image"><?= icon('chevron-right') ?></button>
+            <button type="button" class="modal-close" aria-label="Close project"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-x"></use></svg></button>
+            <button type="button" class="modal-prev" aria-label="Previous image"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-left"></use></svg></button>
+            <button type="button" class="modal-next" aria-label="Next image"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-right"></use></svg></button>
             <span class="modal-count mono-label" id="modal-count"></span>
         </div>
         <div class="modal-thumbs" id="modal-thumbs"></div>
@@ -322,12 +687,29 @@ require __DIR__ . '/includes/header.php';
             <h3 id="modal-title"></h3>
             <p class="muted" id="modal-description"></p>
             <div class="tag-list" id="modal-tags"></div>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="button button-primary" id="modal-link">Visit Live Site <?= icon('external') ?></a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="button button-primary" id="modal-link">Visit Live Site <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg></a>
         </div>
     </div>
 </div>
 
 <script>
-window.PORTFOLIO_PROJECTS = <?= json_encode($projects, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+window.PORTFOLIO_PROJECTS = [{"title":"KPI Tracking System","category":"Fullstack","img":"/port-test/assets/images/projects/kpi-tracker.jpg","gallery":["/port-test/assets/images/projects/kpi-tracker.jpg","/port-test/assets/images/projects/same-day-printing.webp"],"desc":"Internal KPI tracking system for Same Day Printing — dashboards, reporting, and operational analytics.","tags":["WordPress","PHP","Custom Plugin","Analytics"],"link":"https://system.samedayprinting.com.au/login.php"},{"title":"Same Day Printing","category":"Web / WooCommerce","img":"/port-test/assets/images/projects/same-day-printing.webp","gallery":["/port-test/assets/images/projects/same-day-printing.webp","/port-test/assets/images/projects/core-web-vitals-sdp.webp"],"desc":"High-traffic print e-commerce platform with WooCommerce, custom product builders, and quote flows.","tags":["WordPress","WooCommerce","SEO","PrintIQ"],"link":"https://samedayprinting.com.au/"},{"title":"WooCommerce Plugin Suite","category":"Plugin Dev","img":"/port-test/assets/images/projects/woocommerce-plugin-suite.png","gallery":["/port-test/assets/images/projects/woocommerce-plugin-suite.png","/port-test/assets/images/projects/automate-variation-plugin.png"],"desc":"Custom WooCommerce plugins: request-a-quote, variation swatches, conditional hooks \u0026 filters.","tags":["WooCommerce","Custom Hooks","PHP"],"link":"https://samedayprinting.com.au/"},{"title":"Law Office System","category":"Fullstack","img":"/port-test/assets/images/projects/vtd-law.jpg","gallery":["/port-test/assets/images/projects/vtd-law.jpg"],"desc":"Fullstack employee management system built for VTD Law office operations.","tags":["Fullstack","PHP","System"],"link":"https://www.vtdlaw.ph/"},{"title":"Request A Quote Plugin","category":"Plugin Dev","img":"/port-test/assets/images/projects/request-quote-plugin.webp","gallery":["/port-test/assets/images/projects/request-quote-plugin.webp"],"desc":"WooCommerce request-a-quote plugin integration with Addify — custom hooks and styling.","tags":["WooCommerce","Addify","PHP"],"link":"https://samedayprinting.com.au/"},{"title":"Google Merchant Listings","category":"SEO / Data","img":"/port-test/assets/images/projects/google-merchant-data.webp","gallery":["/port-test/assets/images/projects/google-merchant-data.webp","/port-test/assets/images/projects/google-merchant-output.webp","/port-test/assets/images/projects/google-merchant-output-2.webp"],"desc":"Product data structure \u0026 schema for Google Shopping listings — schema markup and feed optimization.","tags":["Schema","Data Structure","Google Shopping"],"link":"#"},{"title":"AI Agent Optimization","category":"SEO / AI","img":"/port-test/assets/images/projects/ai-agent-optimization.webp","gallery":["/port-test/assets/images/projects/ai-agent-optimization.webp"],"desc":"AI agent optimization using LLMS.txt — making sites discoverable and parseable by AI agents.","tags":["LLMS.txt","AI","SEO"],"link":"#"},{"title":"Core Web Vitals Fixes","category":"Optimization","img":"/port-test/assets/images/projects/core-web-vitals.webp","gallery":["/port-test/assets/images/projects/core-web-vitals.webp","/port-test/assets/images/projects/core-web-vitals-sdp.webp"],"desc":"Performance engineering — Core Web Vitals fixes passing Google Lighthouse thresholds.","tags":["Core Web Vitals","Lighthouse","Performance"],"link":"#"},{"title":"Squarespace Build","category":"Web","img":"/port-test/assets/images/projects/squarespace-build.webp","gallery":["/port-test/assets/images/projects/squarespace-build.webp"],"desc":"Complete Squarespace site build from setup to finish — design and content.","tags":["Squarespace","Design","Setup"],"link":"#"},{"title":"WordPress + WooCommerce + PrintIQ + Gforms","category":"Behance","img":"/port-test/assets/images/projects/wordpress-printiq-case-study.svg","gallery":["/port-test/assets/images/projects/wordpress-printiq-case-study.svg"],"desc":"Full WordPress e-commerce build with WooCommerce, PrintIQ integration, and Gravity Forms — featured case study on Behance.","tags":["WordPress","WooCommerce","PrintIQ","Gravity Forms"],"link":"https://www.behance.net/jericyambot"}];
 </script>
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div>
+            <a href="#top" class="brand">JEK<span>.</span></a>
+            <p class="mono-label muted footer-copy">© 2026 Jeric Yambot — Digital Craftsman</p>
+        </div>
+        <div class="social-links">
+            <a href="https://github.com/webdeveloperjek" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg></a>
+            <a href="https://www.behance.net/jericyambot" target="_blank" rel="noopener noreferrer" aria-label="Behance"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-globe"></use></svg></a>
+            <a href="#" aria-label="LinkedIn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-linkedin"></use></svg></a>
+            <a href="mailto:jericyambot134@gmail.com" aria-label="Email"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg></a>
+        </div>
+        <a href="#top" class="back-to-top">Back to top <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up"></use></svg></a>
+    </div>
+</footer>
+<script src="/port-test/assets/js/app.js" defer></script>
+</body>
+</html>

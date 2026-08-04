@@ -466,42 +466,36 @@
     const buttonLabel = $('span', button);
     const status = $('#contact-status');
     const defaultLabel = buttonLabel?.textContent || 'Deploy Message';
+    const recipient = form.dataset.contactEmail || 'jericyambot134@gmail.com';
 
-    form.addEventListener('submit', async (event) => {
+    form.addEventListener('submit', (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
-      button.disabled = true;
-      if (buttonLabel) buttonLabel.textContent = 'deploying...';
-      status.textContent = '';
-      status.className = 'contact-status';
 
-      try {
-        const response = await fetch(form.action, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: { Accept: 'application/json' },
-        });
-        const data = await response.json().catch(() => ({ ok: false, message: 'The server returned an invalid response.' }));
-        if (!response.ok || !data.ok) {
-          throw Object.assign(new Error(data.message || 'Unable to send the message.'), { fallback: data.fallback });
-        }
-        status.textContent = data.message;
-        status.classList.add('success');
-        if (buttonLabel) buttonLabel.textContent = 'connection.established';
-        form.reset();
-        window.setTimeout(() => {
-          if (buttonLabel) buttonLabel.textContent = defaultLabel;
-          button.disabled = false;
-        }, 2600);
-      } catch (error) {
-        status.textContent = error.message || 'Unable to send the message.';
-        status.classList.add('error');
+      const formData = new FormData(form);
+      const name = String(formData.get('name') || '').trim();
+      const email = String(formData.get('email') || '').trim();
+      const message = String(formData.get('message') || '').trim();
+      const subject = `Portfolio inquiry from ${name}`;
+      const body = [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        '',
+        'Message:',
+        message,
+      ].join('\n');
+      const mailto = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      button.disabled = true;
+      if (buttonLabel) buttonLabel.textContent = 'opening email...';
+      status.textContent = 'Your email app is opening with the message prepared.';
+      status.className = 'contact-status success';
+      window.location.href = mailto;
+
+      window.setTimeout(() => {
         if (buttonLabel) buttonLabel.textContent = defaultLabel;
         button.disabled = false;
-        if (error.fallback) {
-          window.setTimeout(() => { window.location.href = error.fallback; }, 900);
-        }
-      }
+      }, 1800);
     });
   }
 
